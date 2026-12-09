@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.3.0](https://github.com/MMRIZE/MMM-Scenes2/compare/v1.2.0...v1.3.0) (2026-12-09)
+
+### Features
+
+* **config:** add module config schema ([feae541](https://github.com/MMRIZE/MMM-Scenes2/commit/feae541daa5a366af6a14281327260c674d12f76))
+
+### Bug Fixes
+
+* add space after ko_fi key ([1ef981c](https://github.com/MMRIZE/MMM-Scenes2/commit/1ef981c36a5ee8d5210009f3587fc380de73e0f3))
+* resolve module scanner lint findings ([367d6d6](https://github.com/MMRIZE/MMM-Scenes2/commit/367d6d660ecf5e1a2baaa3f2d9cbc6c9183ab195))
+
 ## [1.2.0](https://github.com/MMRIZE/MMM-Scenes2/compare/v1.1.0...v1.2.0) (2026-09-13)
 
 ### Features
