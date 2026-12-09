@@ -3,6 +3,7 @@
   "version": "1.2.0",
   "description": "Animated, role-based scene transitions for MagicMirror².",
   "main": "MMM-Scenes2.js",
+  "type": "commonjs",
   "scripts": {
     "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-Scenes2/demo.config.js node --run start:dev",
     "lint": "eslint",

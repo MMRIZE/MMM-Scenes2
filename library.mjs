@@ -1,5 +1,3 @@
-/* global Log MM */
-
 function delay(ms) {
   return new Promise(resolve => globalThis.setTimeout(resolve, ms))
 }
@@ -84,7 +82,7 @@ class Scenes {
     this.#timerStarted = Date.now()
     this.#timer = globalThis.setTimeout(() => {
       this.#clearTimer()
-      void this.next().catch(error => Log.error(error))
+      void this.next().catch(error => globalThis.Log.error(error))
     }, life)
   }
 
@@ -108,7 +106,7 @@ class Scenes {
     const transitionRoles = async (roles, isVisible, transition) => {
       if (roles.length < 1) return true
       for (const role of roles) {
-        const modules = MM.getModules().withClass(role.role).filter(isVisible)
+        const modules = globalThis.MM.getModules().withClass(role.role).filter(isVisible)
         for (const module of modules) {
           if (!isCurrentTransition()) return false
           transition(module, role)
@@ -121,7 +119,7 @@ class Scenes {
     const exitAll = () => transitionRoles(
       scene.exit || [],
       module => !module.hidden,
-      (module, role) => MM.hideModule(module, role.duration, () => {}, {
+      (module, role) => globalThis.MM.hideModule(module, role.duration, () => {}, {
         lockString,
         animate: role.animation,
       }),
@@ -129,13 +127,13 @@ class Scenes {
     const enterAll = () => transitionRoles(
       scene.enter || [],
       module => module.hidden,
-      (module, role) => MM.showModule(module, role.duration, () => {}, {
+      (module, role) => globalThis.MM.showModule(module, role.duration, () => {}, {
         lockString,
         animate: role.animation,
       }),
     )
 
-    Log.log('[SCENE] Scene transition starts:', scene.name)
+    globalThis.Log.log('[SCENE] Scene transition starts:', scene.name)
     if (!await exitAll() || !isCurrentTransition()) return {
       status: false,
       currentScene: this.#scenario[this.#index] || null,
@@ -149,7 +147,7 @@ class Scenes {
       message: 'Scene transition superseded',
     }
     await this.#onChange()
-    Log.log('[SCENE] Scene will live:', scene.name, scene.life)
+    globalThis.Log.log('[SCENE] Scene will live:', scene.name, scene.life)
     this.#scheduleNext(scene.life)
     return {
       status: true,
@@ -177,7 +175,7 @@ class Scenes {
       currentScene: this.#scenario[this.#index],
       index: this.#index,
     }
-    Log.log(result, `Remaining: ${this.#pausedRemaining}`)
+    globalThis.Log.log(result, `Remaining: ${this.#pausedRemaining}`)
     return result
   }
 
@@ -199,7 +197,7 @@ class Scenes {
       currentScene: this.#scenario[this.#index],
       index: this.#index,
     }
-    Log.log(result, `Resumed: ${this.#pausedRemaining}`)
+    globalThis.Log.log(result, `Resumed: ${this.#pausedRemaining}`)
     return result
   }
 
@@ -290,5 +288,5 @@ class Scenes {
   }
 }
 
-Log.log('[Scenes]: Library loaded')
+globalThis.Log.log('[Scenes]: Library loaded')
 export { Scenes }

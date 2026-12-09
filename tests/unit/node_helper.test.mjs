@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
-import { createRequire } from 'node:module'
-import Module from 'node:module'
+import Module, { createRequire } from 'node:module'
 import { describe, it } from 'node:test'
 
 const require = createRequire(import.meta.url)
