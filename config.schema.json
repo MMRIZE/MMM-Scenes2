@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "scenario"
+  ],
+  "properties": {
+    "scenario": {
+      "type": "array",
+      "description": "Ordered list of scenes",
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "autoStart": {
+      "type": "boolean",
+      "default": true,
+      "description": "Start the first scene when the module is ready"
+    },
+    "lockString": {
+      "type": "string",
+      "minLength": 1,
+      "default": "mmm-scenes2",
+      "description": "Lock string used when showing and hiding modules"
+    },
+    "defaultEnter": {
+      "$ref": "#/$defs/transition"
+    },
+    "defaultExit": {
+      "$ref": "#/$defs/transition"
+    },
+    "activeIndicator": {
+      "type": "string",
+      "default": "■",
+      "description": "Default indicator for the active scene"
+    },
+    "inactiveIndicator": {
+      "type": "string",
+      "default": "□",
+      "description": "Default indicator for inactive scenes"
+    },
+    "life": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 60000,
+      "description": "Default scene lifetime in milliseconds; 0 pauses automatic progression"
+    }
+  },
+  "$defs": {
+    "transition": {
+      "type": "object",
+      "properties": {
+        "animation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "MagicMirror animateCSS animation name"
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Animation duration in milliseconds"
+        },
+        "gap": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Delay between module transitions in milliseconds"
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Module class used to select scene participants"
+        },
+        "animation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "MagicMirror animateCSS animation name"
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Animation duration in milliseconds"
+        },
+        "gap": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Delay between matching modules in milliseconds"
+        }
+      }
+    },
+    "roleList": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "$ref": "#/$defs/role"
+          }
+        ]
+      }
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Scene identifier; generated automatically when omitted"
+        },
+        "enter": {
+          "$ref": "#/$defs/roleList"
+        },
+        "exit": {
+          "$ref": "#/$defs/roleList"
+        },
+        "life": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Scene lifetime in milliseconds; 0 disables automatic progression"
+        },
+        "activeIndicator": {
+          "type": "string",
+          "description": "Indicator shown while this scene is active"
+        },
+        "inactiveIndicator": {
+          "type": "string",
+          "description": "Indicator shown while this scene is inactive"
+        },
+        "next": {
+          "description": "Scene name, zero-based index, null for normal progression, false to block progression, or a callback returning one of those values"
+        },
+        "previous": {
+          "description": "Scene name, zero-based index, null for normal progression, false to block progression, or a callback returning one of those values"
+        }
+      }
+    }
+  }
+}
